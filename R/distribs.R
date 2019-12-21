@@ -3,7 +3,6 @@
 #' @param n     number of samples to generate
 #' @param prob  event probability
 #' @return an \code{integer} vector of 0 (non-event) and 1 (event)
-#' @export 
 rbern <- function(n, prob) {
   rbinom(n, size=1, prob)
 }
@@ -13,7 +12,6 @@ rbern <- function(n, prob) {
 #' @param n      number of vectors to generate
 #' @param alpha  vector of parameters of the Dirichlet distribution
 #' @return a \code{matrix} in which each row vector is Dirichlet distributed
-#' @export
 rdirichlet <- function(n, alpha) {
   l <- length(alpha);
   x <- matrix(rgamma(l * n, alpha), ncol = l, byrow = TRUE);
@@ -32,7 +30,6 @@ rdirichlet <- function(n, alpha) {
 #' @param b    rate parameter for gamma distribution on mean parameter
 #' @param log  whether to return the density in log scale
 #' @return density values
-#' @export
 dgammapois <- function(x, a, b=1, log=FALSE) {
   f <- a*log(b) + lgamma(a + x) - lgamma(a) - (a + x)*log(b + 1) - lgamma(x + 1);
   if (log) {
@@ -49,7 +46,6 @@ dgammapois <- function(x, a, b=1, log=FALSE) {
 #'               (not accounting for minimum event constraint)
 #' @param e.min  minimum number of events
 #' @return an \code{integer} vector of 0 and 1
-#' @export
 rbvec <- function(n, prob, e.min=0) {
   e <- min(rpois(1, n * prob) + e.min, n);
   idx <- sample(1:n, e);
