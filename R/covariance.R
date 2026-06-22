@@ -78,12 +78,12 @@ covariance_function <- function(x, y, hparams, sumf=sum) {
 
 # Similiarty kernel with the covariance function
 similarity_kernel <- function(x, y, hparams, sumf) {
-  if (!is.null(hparams$lambda)) {
-    exp( -sumf( 0.5 * hparams$lambda * (x - y)^2 ) )
+  if (!is.null(hparams$rho)) {
+    exp( -sumf( 0.5 * hparams$rho * (x - y)^2 ) )
   } else if (!is.null(hparams$theta)) {
     warning("hparams theta is deprecated: please use lambda instead")
     exp( -sumf( ((x - y) / hparams$theta)^2 ) )
   } else {
-    stop("required hparam missing")
+    stop("required hparam missing: rho")
   }
 }
