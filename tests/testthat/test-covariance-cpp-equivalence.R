@@ -10,13 +10,13 @@ test_that("covariance row/col matrix helpers match original R", {
     X <- matrix(rnorm(case$nr * case$nc), nrow = case$nr, ncol = case$nc)
 
     expect_equal(
-      cov_matrix_rows_cpp(X, case$hparams),
+      dppcore:::cov_matrix_rows_cpp(X, case$hparams),
       cov_matrix_rows_original(X, case$hparams),
       tolerance = 1e-12
     )
 
     expect_equal(
-      cov_matrix_cols_cpp(X, case$hparams),
+      dppcore:::cov_matrix_cols_cpp(X, case$hparams),
       cov_matrix_cols_original(X, case$hparams),
       tolerance = 1e-12
     )
@@ -36,13 +36,13 @@ test_that("covariance row/col vector-against-matrix helpers match original R", {
     cvec <- matrix(rnorm(case$nr), ncol = 1)
 
     expect_equal(
-      cov_f_rvec_mat_cpp(rvec, X, case$hparams),
+      dppcore:::cov_f_rvec_mat_cpp(rvec, X, case$hparams),
       cov_f_rvec_mat_original(as.numeric(rvec), X, case$hparams),
       tolerance = 1e-12
     )
 
     expect_equal(
-      cov_f_cvec_mat_cpp(cvec, X, case$hparams),
+      dppcore:::cov_f_cvec_mat_cpp(cvec, X, case$hparams),
       t(vapply(
         seq_len(ncol(X)),
         function(i) covariance_function(as.numeric(cvec), X[, i], case$hparams),
@@ -78,7 +78,7 @@ test_that("scalar covariance and ldet C++ implementations match R", {
   X <- matrix(rnorm(12), nrow = 4, ncol = 3)
   hparams <- list(rho = 0.6, tau = 1.1)
 
-  row_cov <- cov_matrix_rows_cpp(X, hparams)
+  row_cov <- dppcore:::cov_matrix_rows_cpp(X, hparams)
   for (i in seq_len(nrow(X))) {
     for (j in seq_len(nrow(X))) {
       expected <- if (i == j) 1 else covariance_function(X[i, ], X[j, ], hparams)
@@ -87,6 +87,6 @@ test_that("scalar covariance and ldet C++ implementations match R", {
   }
 
   spd <- crossprod(X) + diag(0.5, ncol(X))
-  expect_equal(ldet_cpp(spd), as.numeric(ldet(spd)), tolerance = 1e-12)
-  expect_equal(ldet_cpp(matrix(2.5, 1, 1)), as.numeric(ldet(matrix(2.5, 1, 1))), tolerance = 1e-12)
+  expect_equal(dppcore:::ldet_cpp(spd), as.numeric(dppcore:::ldet_original(spd)), tolerance = 1e-12)
+  expect_equal(dppcore:::ldet_cpp(matrix(2.5, 1, 1)), as.numeric(dppcore:::ldet_original(matrix(2.5, 1, 1))), tolerance = 1e-12)
 })
