@@ -1,4 +1,6 @@
-ldet <- function(X) {
+ldet <- ldet_cpp;
+
+ldet_original <- function(X) {
   if (length(X) == 1) {
     log(X)
   } else {
