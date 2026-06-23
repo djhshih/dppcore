@@ -58,32 +58,3 @@ cov_f_cvec_mat_original <- function(cvec, mat, hparams) {
   )
 }
 
-quality_function_original <- function(x, hparams, sumf) {
-  tau <- hparams$tau;
-  if (is.null(tau)) {
-    1
-  } else {
-    if (is.matrix(x)) {
-      D <- ncol(x);
-    } else {
-      D <- length(x);
-    }
-    (2*pi)^(-D/2) * tau^(D/2) * exp( -0.5 * tau * sumf(x*x) )
-  }
-}
-
-covariance_function_original <- function(x, y, hparams, sumf=sum) {
-  quality_function_original(x, hparams, sumf) * similarity_kernel_original(x, y, hparams, sumf) * quality_function_original(y, hparams, sumf)
-}
-
-# Similiarty kernel with the covariance function
-similarity_kernel_original <- function(x, y, hparams, sumf) {
-  if (!is.null(hparams$rho)) {
-    exp( -sumf( 0.5 * hparams$rho * (x - y)^2 ) )
-  } else if (!is.null(hparams$theta)) {
-    warning("hparams theta is deprecated: please use lambda instead")
-    exp( -sumf( ((x - y) / hparams$theta)^2 ) )
-  } else {
-    stop("required hparam missing: rho")
-  }
-}
