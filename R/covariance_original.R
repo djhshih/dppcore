@@ -53,7 +53,7 @@ cov_f_cvec_mat_original <- function(cvec, mat, hparams) {
   # replicate column vector will automaticlaly be replicated column-wise to
   # match dimension of the matrix
   matrix(
-    covariance_function_original(cvec, mat, hparams, sum=colSums),
+    covariance_function(cvec, mat, hparams, sumf = colSums),
     nrow=1
   )
 }
