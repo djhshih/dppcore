@@ -1,0 +1,23 @@
+Package: dppcore
+Type: Package
+Title: Core Determinantal Point Process Helpers
+Version: 0.1
+Authors@R: person(given = c("David", "J.", "H."),
+    family = "Shih",
+    role = c("aut", "cre"),
+    email = "djh.shih@gmail.com")
+Description: Core R and Rcpp helpers for determinantal point process calculations.
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Imports:
+    Rcpp
+LinkingTo:
+    Rcpp,
+    RcppArmadillo
+SystemRequirements: BLAS, LAPACK
+Suggests:
+    pkgload,
+    testthat
+Config/testthat/edition: 3
+RoxygenNote: 7.3.2

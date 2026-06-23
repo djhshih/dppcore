@@ -1,3 +1,7 @@
+covariance_function_original <- covariance_function
+quality_function_original <- quality_function
+similarity_kernel_original <- similarity_kernel
+
 # Apply covariance function on all pairs of rows of X
 # C[x, x] = 1  since x - x = 0
 cov_matrix_rows_original <- function(X, hparams) {

@@ -1,0 +1,5 @@
+^\.git$
+^\.gitignore$
+^README\.Rmd$
+^LICENSE\.md$
+^src/Makevars\.win$
